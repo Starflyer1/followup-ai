@@ -1,0 +1,25 @@
+{
+  "name": "followup-ai-server",
+  "type": "module",
+  "scripts": {
+    "build:web": "npm --prefix ../web ci && npm --prefix ../web run build && rm -rf public && cp -R ../web/dist public",
+    "build": "npm run build:web && tsc -p .",
+    "start": "node dist/index.js",
+    "dev": "tsx watch src/index.ts"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "googleapis": "^131.0.0",
+    "openai": "^4.67.2",
+    "stripe": "^16.4.0",
+    "twilio": "^4.23.0",
+    "@prisma/client": "^5.17.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "typescript": "^5.6.3",
+    "prisma": "^5.17.0"
+  }
+}
